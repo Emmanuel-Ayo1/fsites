@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emmanuel Okoye – Portfolio</title>
+
+    <!-- ===== SECURITY HEADERS ===== -->
+    <meta http-equiv="Content-Security-Policy" 
+          content="default-src 'self'; 
+                   script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; 
+                   style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; 
+                   font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; 
+                   img-src 'self' data: https://via.placeholder.com; 
+                   connect-src 'self' https://formspree.io; 
+                   frame-ancestors 'none'; 
+                   base-uri 'self'; 
+                   form-action 'self' https://formspree.io;">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <!-- ===== STYLESHEETS ===== -->
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Scroll Progress -->
+    <div id="progress-bar"></div>
+
+    <!-- Navbar -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <div class="logo">Emmanuel Okoye</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="badge">Open to Work</span>
+                <h1>Hi, I'm <span class="highlight">Emmanuel Okoye</span></h1>
+                <p class="typed-text"></p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">View My Work <i class="fas fa-arrow-right"></i></a>
+                    <a href="#contact" class="btn btn-outline">Let's Talk</a>
+                </div>
+                <div class="hero-stats">
+                    <div><span>2+</span> Years Experience</div>
+                    <div><span>10+</span> Projects</div>
+                    <div><span>9</span> Clients</div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="image-wrapper">
+                    <img src="Business Man Suit Silhouette - Free vector graphic….jpg" alt="Emmanuel Okoye" />
+                    <div class="ring"></div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Portfolio</span>
+                <h2>Featured Projects</h2>
+                <p>Some of my recent work across security, design, and development.</p>
+            </div>
+            <div class="project-grid">
+                <div class="project-card">
+                    <div class="project-image"><i class="fas fa-shield-alt"></i></div>
+                    <div class="project-content">
+                        <h3>Penetration Testing</h3>
+                        <p>Here are some of my sanitized web penetration testing projects</p>
+                        <a href="pentest-downloads.html" class="btn btn-small">View Projects <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image"><i class="fas fa-laptop-code"></i></div>
+                    <div class="project-content">
+                        <h3>Web Design</h3>
+                        <p>A brief description of some of my web design Projects.</p>
+                        <a href="web-design.html" class="btn btn-small">View Projects <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image"><i class="fas fa-palette"></i></div>
+                    <div class="project-content">
+                        <h3>Graphic Design</h3>
+                        <p>Here are some of my amazing designs.</p>
+                        <a href="graphic-design.html" class="btn btn-small">View Projects <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Expertise</span>
+                <h2>Skills & Tools</h2>
+                <p>Technologies and tools I work with daily.</p>
+            </div>
+            <div class="skill-list">
+                <span><i class="fas fa-crosshairs"></i> Nmap</span>
+                <span><i class="fas fa-sitemap"></i> Amass</span>
+                <span><i class="fas fa-envelope"></i> theHarvester</span>
+                <span><i class="fas fa-shield-virus"></i> Nessus</span>
+                <span><i class="fab fa-python"></i> Python</span>
+                <span><i class="fas fa-bug"></i> Burp Suite</span>
+                <span><i class="fas fa-network-wired"></i> Bettercap</span>
+                <span><i class="fas fa-route"></i> Ettercap</span>
+                <span><i class="fab fa-html5"></i> HTML</span>
+                <span><i class="fab fa-css3-alt"></i> CSS</span>
+                <span><i class="fab fa-js"></i> JavaScript</span>
+                <span><i class="fas fa-search"></i> Recon-ng</span>
+                <span><i class="fab fa-linux"></i> Linux</span>
+                <span><i class="fas fa-key"></i> Hydra</span>
+                <span><i class="fas fa-globe"></i> Nikto</span>
+                <span><i class="fas fa-database"></i> sqlmap</span>
+                <span><i class="fas fa-shield-alt"></i> OWASP ZAP</span>
+                <span><i class="fas fa-lock"></i> John the Ripper</span>
+                <span><i class="fas fa-satellite-dish"></i> Shodan</span>
+                <span><i class="fas fa-wifi"></i> Wireshark</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="Business Man Suit Silhouette - Free vector graphic….jpg" alt="About" />
+                </div>
+                <div class="about-text">
+                    <span class="section-tag">About Me</span>
+                    <h2>Who I Am</h2>
+                    <p>I am a cybersecurity professional specializing in penetration testing, with additional expertise in web design and graphic design. I combine offensive security skills with creative design to deliver secure and visually compelling digital solutions.</p>
+                    <div class="about-details">
+                        <div><strong>Name:</strong> Emmanuel Okoye</div>
+                        <div><strong>Email:</strong> emmanuelokoyebig7@gmail.com</div>
+                        <div><strong>Location:</strong> Nigeria</div>
+                        <div><strong>Availability:</strong> Open to projects</div>
+                    </div>
+                    <a href="#" class="btn btn-primary">Download CV <i class="fas fa-download"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Contact</span>
+                <h2>Let's Work Together</h2>
+                <p>Have a project in mind? Reach out and let's talk.</p>
+            </div>
+            <div class="contact-wrapper">
+                <form id="contact-form" action="https://formspree.io/f/xjybnzde" method="POST">
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Your Name" required autocomplete="name" />
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Your Email" required autocomplete="email" />
+                    </div>
+                    <div class="form-group">
+                        <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+                    </div>
+                    <input type="text" name="_gotcha" style="display:none" />
+                    <button type="submit" class="btn btn-primary">Send Message <i class="fas fa-paper-plane"></i></button>
+                </form>
+                <div class="contact-info">
+                    <div><i class="fas fa-envelope"></i> emmanuelokoyebig7@gmail.com</div>
+                    <div><i class="fas fa-map-marker-alt"></i> Nigeria</div>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/emmanuel-okoye-942b952a4" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-x-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Emmanuel Okoye. Built by Emmanuel Okoye.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <div class="toast-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="toast-content">
+            <div class="toast-title">Message Sent</div>
+            <div class="toast-message">Thank you! I will get back to you within 24 hours.</div>
+        </div>
+        <button class="toast-close"><i class="fas fa-times"></i></button>
+    </div>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Testimonials</span>
+                <h2>What People Say</h2>
+                <p>Feedback from clients and collaborators.</p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"Emmanuel’s attention to detail is outstanding. He identified vulnerabilities that other testers missed."</p>
+                    <h4>– Michael Adebayo</h4>
+                    <span>CTO, TechGuard Ltd</span>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"Okoye is thorough, and easy to work with. He delivered a comprehensive security assessment on time."</p>
+                    <h4>– Sarah Okafor</h4>
+                    <span>Product Manager, FinTrust</span>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"His web design skills are top-notch. He built our company site from scratch with great UX and clean code. Nice one Okoye"</p>
+                    <h4>– Mr Larry</h4>
+                    <span>Founder, CreativeHub</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script src="java.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cart – SecureStore</title>
+
+    <meta http-equiv="Content-Security-Policy" 
+          content="default-src 'self'; 
+                   script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; 
+                   style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; 
+                   font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; 
+                   img-src 'self' data: https://via.placeholder.com https://picsum.photos; 
+                   connect-src 'self' https://formspree.io; 
+                   frame-ancestors 'none'; 
+                   base-uri 'self'; 
+                   form-action 'self';"> 
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ===== THEME VARIABLES ===== */
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 10px 40px rgba(0,0,0,0.06);
+            --nav-bg: rgba(255,255,255,0.8);
+            --transition: 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --shadow: 0 10px 40px rgba(0,0,0,0.4);
+            --nav-bg: rgba(15,23,42,0.85);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            transition: background var(--transition), color var(--transition);
+            padding: 0 20px;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 30px;
+            background: var(--nav-bg);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+            margin: 0 -20px;
+            transition: background var(--transition), border-color var(--transition);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .nav-actions { display: flex; align-items: center; gap: 20px; }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 6px 12px;
+            display: flex;
+            gap: 6px;
+            cursor: pointer;
+            transition: background var(--transition), border-color var(--transition);
+        }
+
+        .theme-toggle button {
+            background: none;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1rem;
+            color: var(--text-muted);
+            transition: all var(--transition);
+            font-weight: 600;
+        }
+
+        .theme-toggle button.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 2px 8px rgba(37,99,235,0.3);
+        }
+
+        .theme-toggle button:hover:not(.active) { color: var(--text); }
+
+        .cart-icon {
+            font-size: 1.5rem;
+            position: relative;
+            cursor: pointer;
+            color: var(--text);
+            transition: color var(--transition);
+            text-decoration: none;
+        }
+
+        .cart-icon:hover { color: var(--primary); }
+
+        .cart-icon span {
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            border-radius: 50%;
+            padding: 2px 8px;
+            min-width: 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(37,99,235,0.3);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            margin: 30px 0 20px;
+            transition: color var(--transition), transform var(--transition);
+        }
+
+        .back-link:hover { color: var(--primary); transform: translateX(-4px); }
+
+        h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 10px; }
+        .empty-cart { text-align: center; padding: 60px 0; }
+        .empty-cart i { font-size: 4rem; color: var(--text-muted); margin-bottom: 20px; }
+        .empty-cart p { color: var(--text-muted); font-size: 1.1rem; }
+        .empty-cart .btn { display: inline-block; margin-top: 20px; background: var(--primary); color: white; padding: 12px 28px; border-radius: 30px; text-decoration: none; font-weight: 600; transition: background var(--transition); }
+        .empty-cart .btn:hover { background: var(--primary-hover); }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 80px 1fr auto auto auto;
+            gap: 20px;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 16px 20px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            margin-bottom: 12px;
+            transition: border-color var(--transition), background var(--transition);
+        }
+
+        .cart-item img { width: 80px; height: 80px; object-fit: cover; border-radius: 12px; background: var(--border); }
+        .cart-item .item-info h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+        .cart-item .item-info .price { color: var(--primary); font-weight: 700; }
+        .cart-item .qty { display: flex; align-items: center; gap: 10px; }
+        .cart-item .qty button { background: var(--border); border: none; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-weight: 700; transition: background var(--transition); color: var(--text); }
+        .cart-item .qty button:hover { background: var(--primary); color: white; }
+        .cart-item .qty span { font-weight: 700; min-width: 20px; text-align: center; }
+        .cart-item .remove { color: var(--text-muted); cursor: pointer; transition: color var(--transition); font-size: 1.2rem; }
+        .cart-item .remove:hover { color: #ef4444; }
+
+        .cart-summary {
+            background: var(--card-bg);
+            padding: 24px 28px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            text-align: right;
+            margin-top: 20px;
+        }
+
+        .cart-summary .total { font-size: 1.8rem; font-weight: 800; }
+        .cart-summary .total span { color: var(--primary); }
+        .cart-summary .btn-checkout {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 12px;
+        }
+
+        .cart-summary .btn-checkout:hover { background: var(--primary-hover); transform: scale(1.02); box-shadow: 0 8px 20px rgba(37,99,235,0.3); }
+
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .cart-item { grid-template-columns: 60px 1fr; gap: 12px; }
+            .cart-item img { width: 60px; height: 60px; }
+            .cart-item .qty { grid-column: 2; grid-row: 2; justify-self: start; }
+            .cart-item .remove { grid-column: 2; grid-row: 3; justify-self: end; }
+            nav { padding: 14px 16px; margin: 0 -12px; }
+            .logo { font-size: 1.4rem; }
+            .theme-toggle button { font-size: 0.75rem; padding: 2px 6px; }
+            h1 { font-size: 1.8rem; }
+        }
+
+        @media (max-width: 480px) {
+            .cart-item { grid-template-columns: 1fr; text-align: center; }
+            .cart-item img { width: 100%; height: 120px; }
+            .cart-item .qty { justify-self: center; }
+            .cart-item .remove { justify-self: center; }
+            .cart-summary { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo"><i class="fas fa-shield-halved"></i> SecureStore</a>
+        <div class="nav-actions">
+            <div class="theme-toggle" id="themeToggle">
+                <button data-theme="light" class="active"><i class="fas fa-sun"></i></button>
+                <button data-theme="dark"><i class="fas fa-moon"></i></button>
+                <button data-theme="system"><i class="fas fa-desktop"></i></button>
+            </div>
+            <a href="cart.html" class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cartCount">0</span>
+            </a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <a href="/index.html" class="back-link"><i class="fas fa-arrow-left"></i> Continue Shopping</a>
+        <h1>Your Cart</h1>
+        <div id="cartItems"></div>
+        <div id="cartSummary"></div>
+    </div>
+
+    <div class="footer">
+        &copy; 2026 SecureStore – Demo by Emmanuel Okoye
+    </div>
+
+    <script>
+        // ===== THEME TOGGLE =====
+        const root = document.documentElement;
+        const themeButtons = document.querySelectorAll('#themeToggle button');
+        const savedTheme = localStorage.getItem('theme') || 'system';
+
+        function setTheme(theme) {
+            root.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            themeButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.theme === theme));
+            if (theme === 'system') {
+                root.setAttribute('data-theme', window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            }
+        }
+        setTheme(savedTheme);
+        themeButtons.forEach(btn => btn.addEventListener('click', () => setTheme(btn.dataset.theme)));
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+            if (localStorage.getItem('theme') === 'system') {
+                root.setAttribute('data-theme', window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            }
+        });
+
+        // ===== RENDER CART =====
+        function renderCart() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const container = document.getElementById('cartItems');
+            const summary = document.getElementById('cartSummary');
+            const cartCount = document.getElementById('cartCount');
+
+            // Update cart count in navbar
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>Your cart is empty.</p>
+                        <a href="index.html" class="btn">Start Shopping</a>
+                    </div>
+                `;
+                summary.innerHTML = '';
+                return;
+            }
+
+            let html = '';
+            let subtotal = 0;
+
+            cart.forEach((item, index) => {
+                const priceNum = parseFloat(item.price.replace('$', ''));
+                const itemTotal = priceNum * item.quantity;
+                subtotal += itemTotal;
+
+                html += `
+                    <div class="cart-item" data-index="${index}">
+                        <img src="${item.image}" alt="${item.name}" />
+                        <div class="item-info">
+                            <h3>${item.name}</h3>
+                            <div class="price">${item.price}</div>
+                        </div>
+                        <div class="qty">
+                            <button class="qty-minus" data-index="${index}">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="qty-plus" data-index="${index}">+</button>
+                        </div>
+                        <div class="remove" data-index="${index}"><i class="fas fa-trash-alt"></i></div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+
+            // Summary
+            const tax = subtotal * 0.08;
+            const total = subtotal + tax;
+            summary.innerHTML = `
+                <div class="cart-summary">
+                    <div style="display:flex; justify-content:space-between; font-size:1.1rem; margin-bottom:8px;">
+                        <span>Subtotal</span>
+                        <span>$${subtotal.toFixed(2)}</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; color:var(--text-muted); font-size:0.95rem; margin-bottom:8px;">
+                        <span>Tax (8%)</span>
+                        <span>$${tax.toFixed(2)}</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:1.6rem; font-weight:800; border-top:2px solid var(--border); padding-top:12px; margin-top:8px;">
+                        <span>Total</span>
+                        <span style="color:var(--primary);">$${total.toFixed(2)}</span>
+                    </div>
+                    <button class="btn-checkout" id="checkoutBtn">Proceed to Checkout</button>
+                </div>
+            `;
+
+            // Event listeners
+            document.querySelectorAll('.qty-plus').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const idx = parseInt(this.dataset.index);
+                    cart[idx].quantity += 1;
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    renderCart();
+                });
+            });
+
+            document.querySelectorAll('.qty-minus').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const idx = parseInt(this.dataset.index);
+                    if (cart[idx].quantity > 1) {
+                        cart[idx].quantity -= 1;
+                    } else {
+                        cart.splice(idx, 1);
+                    }
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    renderCart();
+                });
+            });
+
+            document.querySelectorAll('.remove').forEach(el => {
+                el.addEventListener('click', function() {
+                    const idx = parseInt(this.dataset.index);
+                    cart.splice(idx, 1);
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    renderCart();
+                });
+            });
+
+            document.getElementById('checkoutBtn').addEventListener('click', function() {
+                window.location.href = 'order-confirmation.html';
+            });
+        }
+
+        renderCart();
+    </script>
+</body>
+</html>

@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SecureStore – E‑commerce Demo</title>
+
+    <!-- Security Headers -->
+    <meta http-equiv="Content-Security-Policy" 
+          content="default-src 'self'; 
+                   script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; 
+                   style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; 
+                   font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; 
+                   img-src 'self' data: https://via.placeholder.com https://picsum.photos; 
+                   connect-src 'self' https://formspree.io; 
+                   frame-ancestors 'none'; 
+                   base-uri 'self'; 
+                   form-action 'self';"> 
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <!-- Font & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ===== THEME VARIABLES ===== */
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-light: #dbeafe;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 10px 40px rgba(0,0,0,0.06);
+            --nav-bg: rgba(255,255,255,0.8);
+            --hero-bg: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+            --input-bg: #ffffff;
+            --badge-bg: #dbeafe;
+            --badge-text: #1e40af;
+            --transition: 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --shadow: 0 10px 40px rgba(0,0,0,0.4);
+            --nav-bg: rgba(15,23,42,0.85);
+            --hero-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            --input-bg: #1e293b;
+            --badge-bg: #1e3a5f;
+            --badge-text: #93c5fd;
+            --primary-light: #1e3a5f;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background var(--transition), color var(--transition);
+            padding: 0 20px;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* ===== NAVBAR ===== */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 30px;
+            background: var(--nav-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+            transition: background var(--transition), border-color var(--transition);
+            margin: 0 -20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .logo i { font-size: 1.6rem; }
+        .nav-actions { display: flex; align-items: center; gap: 20px; }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 6px 12px;
+            display: flex;
+            gap: 6px;
+            cursor: pointer;
+            transition: background var(--transition), border-color var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .theme-toggle button {
+            background: none;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1rem;
+            color: var(--text-muted);
+            transition: all var(--transition);
+            font-weight: 600;
+        }
+
+        .theme-toggle button.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 2px 8px rgba(37,99,235,0.3);
+        }
+
+        .theme-toggle button:hover:not(.active) { color: var(--text); }
+
+        .cart-icon {
+            font-size: 1.5rem;
+            position: relative;
+            cursor: pointer;
+            color: var(--text);
+            transition: color var(--transition);
+            text-decoration: none;
+        }
+
+        .cart-icon:hover { color: var(--primary); }
+
+        .cart-icon span {
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            border-radius: 50%;
+            padding: 2px 8px;
+            min-width: 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(37,99,235,0.3);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            text-align: center;
+            padding: 60px 0 40px;
+            background: var(--hero-bg);
+            border-radius: 24px;
+            margin: 30px 0;
+            transition: background var(--transition);
+        }
+
+        .hero h1 { font-size: 3.2rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 12px; }
+        .hero h1 span { color: var(--primary); }
+        .hero p { color: var(--text-muted); font-size: 1.2rem; max-width: 600px; margin: 0 auto; }
+        .hero .badge {
+            display: inline-block;
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        /* ===== PRODUCT GRID ===== */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 40px 0 20px;
+            letter-spacing: -0.5px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            padding-bottom: 60px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 20px 20px 24px;
+            transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 16px 48px rgba(37,99,235,0.12);
+        }
+
+        .product-card .img-wrap {
+            width: 100%;
+            height: 200px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--primary-light);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-card .img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .img-wrap img { transform: scale(1.04); }
+
+        .product-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; }
+        .product-card .price { color: var(--primary); font-weight: 700; font-size: 1.3rem; margin: 6px 0 8px; }
+        .product-card .description { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px; flex: 1; }
+
+        .product-card .btn-add {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .product-card .btn-add:hover {
+            background: var(--primary-hover);
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(37,99,235,0.3);
+        }
+
+        .product-card .btn-add:active { transform: scale(0.95); }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            transition: border-color var(--transition);
+        }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--card-bg);
+            color: var(--text);
+            padding: 16px 24px;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            border-left: 4px solid var(--primary);
+            transform: translateX(120%);
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            max-width: 400px;
+            border: 1px solid var(--border);
+        }
+
+        .toast.show { transform: translateX(0); }
+        .toast i { color: #22c55e; font-size: 1.5rem; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            body { padding: 0 12px; }
+            nav { padding: 14px 16px; margin: 0 -12px; }
+            .logo { font-size: 1.4rem; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero { padding: 40px 20px; }
+            .product-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+            .theme-toggle button { font-size: 0.75rem; padding: 2px 6px; }
+            .nav-actions { gap: 12px; }
+        }
+
+        @media (max-width: 480px) {
+            .product-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 1.8rem; }
+            .theme-toggle { padding: 4px 8px; }
+            .theme-toggle button { font-size: 0.7rem; padding: 2px 5px; }
+            .toast { bottom: 16px; right: 16px; left: 16px; max-width: none; }
+        }
+
+        /* ===== THEME TOGGLE - MOBILE FIX (hide text, keep icons) ===== */
+        @media (max-width: 600px) {
+            .theme-toggle button span {
+                display: none;
+            }
+            .theme-toggle button {
+                padding: 6px 10px;
+                font-size: 1.1rem;
+            }
+            .theme-toggle {
+                padding: 4px 8px;
+                gap: 4px;
+            }
+            .logo {
+                font-size: 1.2rem;
+            }
+            .logo i {
+                font-size: 1.2rem;
+            }
+            .cart-icon {
+                font-size: 1.2rem;
+            }
+            .nav-actions {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav>
+        <a href="index.html" class="logo">
+            <i class="fas fa-shield-halved"></i> SecureStore
+        </a>
+        <div class="nav-actions">
+            <div class="theme-toggle" id="themeToggle">
+                <button data-theme="light" class="active"><i class="fas fa-sun"></i> <span>Light</span></button>
+                <button data-theme="dark"><i class="fas fa-moon"></i> <span>Dark</span></button>
+                <button data-theme="system"><i class="fas fa-desktop"></i> <span>System</span></button>
+            </div>
+            <a href="cart.html" class="cart-icon" id="cartIcon">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cartCount">0</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="badge"><i class="fas fa-bolt"></i> New Collection</div>
+        <h1>Premium <span>Security</span> Gadgets</h1>
+        <p>Protect your digital life with our curated selection of top‑tier security tools.</p>
+    </section>
+
+    <!-- ===== PRODUCT GRID ===== -->
+    <div class="container">
+        <h2 class="section-title">Featured Products</h2>
+        <div class="product-grid" id="productGrid"></div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="footer">
+        &copy; 2026 SecureStore – Demo by Emmanuel Okoye
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span class="msg">Added to cart!</span>
+    </div>
+
+    <script>
+        // ============================================================
+        // 1. THEME TOGGLE
+        // ============================================================
+        const root = document.documentElement;
+        const themeButtons = document.querySelectorAll('#themeToggle button');
+        const savedTheme = localStorage.getItem('theme') || 'system';
+
+        function setTheme(theme) {
+            root.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            themeButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.theme === theme));
+            if (theme === 'system') {
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                root.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+            }
+        }
+
+        setTheme(savedTheme);
+        themeButtons.forEach(btn => btn.addEventListener('click', () => setTheme(btn.dataset.theme)));
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+            if (localStorage.getItem('theme') === 'system') {
+                root.setAttribute('data-theme', window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            }
+        });
+
+        // ============================================================
+        // 2. PRODUCT DATA (12 products)
+        // ============================================================
+        const products = [
+            { id: 1, name: "Privacy Screen Filter", price: "$29.99", description: "Prevent shoulder surfing with this ultra‑thin privacy filter for laptops.", image: "privacy.jpg" },
+            { id: 2, name: "USB‑C Security Key", price: "$49.99", description: "Hardware two‑factor authentication – FIDO2 & U2F compatible.", image: "iStorage datashur BT USB 3_2 Gen 1 Flash Drive Review.jpg" },
+            { id: 3, name: "Encrypted USB Drive", price: "$89.99", description: "256‑bit AES hardware encryption with PIN protection.", image: "Kingston IronKey Keypad 200 Series Encrypted USB Flash Drive - Kingston Technology.jpg" },
+            { id: 4, name: "VPN Router", price: "$199.99", description: "Pre‑configured VPN router for complete home network privacy.", image: "Vpn free icons designed by Good Ware.jpg" },
+            { id: 5, name: "Webcam Cover", price: "$9.99", description: "Ultra‑thin sliding cover for your laptop webcam – physical privacy.", image: "What is a Webcam_.jpg" },
+            { id: 6, name: "Anti‑Virus Suite (1‑Year)", price: "$59.99", description: "Comprehensive protection against malware, ransomware, and phishing.", image: "anti-virus software is a necessity….jpg" },
+            { id: 7, name: "Biometric Fingerprint Reader", price: "$39.99", description: "Windows Hello compatible fingerprint scanner for secure login.", image: "USB Fingerprint Reader Windows Hello PC Laptop FIDO U2F Security Lock Key Biometric Scanner.jpg" },
+            { id: 8, name: "Privacy Screen for Phone", price: "$19.99", description: "Tempered glass privacy filter for your smartphone.", image: "phone-case.jpg" },
+            { id: 9, name: "Hardware Password Manager", price: "$79.99", description: "Store and manage passwords offline with military‑grade encryption.", image: "Kingston IronKey Keypad 200 Series Encrypted USB Flash Drive - Kingston Technology.jpg" },
+            { id: 10, name: "Wi‑Fi Security Scanner", price: "$149.99", description: "Portable device that scans your network for vulnerabilities.", image: "wifi scanner.jpg" },
+            { id: 11, name: "Data Shredder Software", price: "$34.99", description: "Permanently delete files beyond recovery with military‑grade overwrite.", image: "shredder.jpg" },
+            { id: 12, name: "IoT Security Gateway", price: "$129.99", description: "Protect all smart home devices with advanced traffic filtering.", image: "iot sec gateway.jpg" }
+        ];
+
+        // ============================================================
+        // 3. RENDER PRODUCTS
+        // ============================================================
+        const grid = document.getElementById('productGrid');
+        let cartCount = 0;
+
+        products.forEach(p => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <div class="img-wrap">
+                    <img src="${p.image}" alt="${p.name}" loading="lazy" />
+                </div>
+                <h3>${p.name}</h3>
+                <div class="price">${p.price}</div>
+                <div class="description">${p.description}</div>
+                <button class="btn-add" data-id="${p.id}">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+            `;
+            // Make the whole card clickable (except the button) to go to detail page
+            const cardLink = document.createElement('a');
+            cardLink.href = `product-detail.html?id=${p.id}`;
+            cardLink.style.display = 'contents';
+            cardLink.innerHTML = card.innerHTML;
+            card.innerHTML = '';
+            card.appendChild(cardLink);
+            grid.appendChild(card);
+        });
+
+        // ============================================================
+        // 4. ADD TO CART LOGIC (now using event delegation)
+        // ============================================================
+        const cartCountEl = document.getElementById('cartCount');
+        const toast = document.getElementById('toast');
+
+        // Update cart count on load
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const total = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCountEl.textContent = total;
+        }
+        updateCartCount();
+
+        // Event delegation for add to cart buttons
+        document.getElementById('productGrid').addEventListener('click', function(e) {
+            const btn = e.target.closest('.btn-add');
+            if (!btn) return;
+            e.preventDefault();
+            const id = parseInt(btn.dataset.id);
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+
+            // Toast
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+
+            // Button feedback
+            const orig = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i> Added!';
+            btn.style.background = '#22c55e';
+            setTimeout(() => {
+                btn.innerHTML = orig;
+                btn.style.background = '';
+            }, 1200);
+        });
+
+        // ============================================================
+        // 5. CART ICON CLICK
+        // ============================================================
+        document.getElementById('cartIcon').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.location.href = 'cart.html';
+        });
+    </script>
+
+</body>
+</html>
